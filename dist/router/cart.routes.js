@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cart_controller_1 = require("../controller/cart.controller");
+const cartRouter = (0, express_1.Router)();
+cartRouter.get("/get_all_carts", cart_controller_1.getAllCart);
+cartRouter.get("/get_one_cart/:id", cart_controller_1.getOneCart);
+cartRouter.post("/add_cart", cart_controller_1.addCart);
+cartRouter.put("/update_cart/:id", cart_controller_1.updateCart);
+cartRouter.delete("/delete_cart/:id", cart_controller_1.deleteCart);
+exports.default = cartRouter;

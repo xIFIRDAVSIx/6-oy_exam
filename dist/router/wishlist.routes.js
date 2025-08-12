@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const wishlist_controller_1 = require("../controller/wishlist.controller");
+const wishlistRouter = (0, express_1.Router)();
+wishlistRouter.get("/wishlists", wishlist_controller_1.getAllWishlist);
+wishlistRouter.get("/wishlists/:id", wishlist_controller_1.getOneWishlist);
+wishlistRouter.post("/wishlists", wishlist_controller_1.addWishlist);
+wishlistRouter.put("/wishlists/:id", wishlist_controller_1.updateWishlist);
+wishlistRouter.delete("/wishlists/:id", wishlist_controller_1.deleteWishlist);
+exports.default = wishlistRouter;
